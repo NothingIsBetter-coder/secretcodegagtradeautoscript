@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAG Pet Trading - Покупка питомцев</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>GAG Pet Trading</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Главная</a>
+                    <a href="#pets" class="nav-link">Питомцы</a>
+                    <a href="#how-it-works" class="nav-link">Как это работает</a>
+                    <a href="#contact" class="nav-link">Контакты</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Автоматическая покупка питомцев
+                    <span class="gradient-text">Grow a Garden</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Быстрая и безопасная покупка питомцев с автоматической выдачей через бота
+                </p>
+                <div class="test-mode-banner">
+                    <span class="test-badge">🧪 ТЕСТОВЫЙ РЕЖИМ</span>
+                    <span class="test-text">Все питомцы БЕСПЛАТНО!</span>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Довольных клиентов</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-paw"></i>
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Видов питомцев</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span class="stat-number">5 мин</span>
+                        <span class="stat-label">Среднее время выдачи</span>
+                    </div>
+                </div>
+                <a href="#pets" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    Купить питомцев
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets Section -->
+    <section id="pets" class="pets-section">
+        <div class="container">
+            <h2 class="section-title">Выберите питомцев</h2>
+            <p class="section-subtitle">Выберите питомцев и количество для покупки</p>
+            
+            <div class="pets-grid" id="petsGrid">
+                <!-- Pets will be loaded here -->
+            </div>
+
+            <div class="cart-section">
+                <div class="cart-header">
+                    <h3>Корзина</h3>
+                    <button class="btn btn-secondary" onclick="clearCart()">
+                        <i class="fas fa-trash"></i>
+                        Очистить
+                    </button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be here -->
+                </div>
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span class="total-price" id="totalPrice">0 ₽</span>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="openOrderModal()" id="orderBtn" disabled>
+                    <i class="fas fa-credit-card"></i>
+                    Оформить заказ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Как это работает</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>1. Выберите питомцев</h3>
+                    <p>Выберите нужных питомцев и количество в корзине</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>2. Введите никнейм</h3>
+                    <p>Укажите ваш никнейм в Roblox для выдачи</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>3. Добавьте бота</h3>
+                    <p>Добавьте нашего бота в друзья по полученной ссылке</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>4. Зайдите в игру</h3>
+                    <p>Зайдите в Grow a Garden и получите питомцев автоматически</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fab fa-discord"></i>
+                    <h3>Discord</h3>
+                    <p>Присоединяйтесь к нашему серверу для поддержки</p>
+                    <a href="#" class="btn btn-secondary">Присоединиться</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Telegram</h3>
+                    <p>Следите за новостями и акциями в нашем канале</p>
+                    <a href="#" class="btn btn-secondary">Подписаться</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>Напишите нам для решения вопросов</p>
+                    <a href="mailto:support@gag-trading.com" class="btn btn-secondary">Написать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Оформление заказа</h3>
+                <button class="modal-close" onclick="closeOrderModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h4>Ваш заказ:</h4>
+                    <div id="orderSummary"></div>
+                </div>
+                <form id="orderForm" class="order-form">
+                    <div class="form-group">
+                        <label for="username">Ваш никнейм в Roblox:</label>
+                        <input type="text" id="username" name="username" required 
+                               placeholder="Введите ваш никнейм">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="agreeTerms" required>
+                            Я согласен с <a href="#" target="_blank">условиями использования</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-credit-card"></i>
+                        Оплатить и получить питомцев
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Заказ создан!</h3>
+                <button class="modal-close" onclick="closeSuccessModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-content">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h4>Ваш заказ успешно создан!</h4>
+                    <p>ID заказа: <strong id="orderId"></strong></p>
+                    <p>Бот: <strong id="botUsername"></strong></p>
+                    <div class="bot-instructions">
+                        <h5>Инструкции:</h5>
+                        <ol>
+                            <li>Добавьте бота в друзья: <a id="botProfileLink" href="#" target="_blank">Профиль бота</a></li>
+                            <li>Зайдите в игру Grow a Garden</li>
+                            <li>Бот автоматически выдаст вам питомцев</li>
+                            <li>После выдачи бот покинет сервер</li>
+                        </ol>
+                    </div>
+                    <button class="btn btn-primary" onclick="closeSuccessModal()">
+                        Понятно
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Обработка заказа...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GAG Pet Trading</h4>
+                    <p>Автоматическая покупка питомцев в Grow a Garden</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ссылки</h4>
+                    <a href="#home">Главная</a>
+                    <a href="#pets">Питомцы</a>
+                    <a href="#how-it-works">Как это работает</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <a href="#contact">Контакты</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Условия использования</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GAG Pet Trading. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
